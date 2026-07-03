@@ -2,7 +2,7 @@ from datetime import datetime
 
 import pytest
 
-from ban_engine.models import BanDecision, LoginAttempt, validate_ip
+from RepoPython.src.ban_engine.models import BanDecision, LoginAttempt, validate_ip
 
 
 def test_validate_ip_accepts_valid_ipv4() -> None:
