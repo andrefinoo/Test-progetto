@@ -1,120 +1,83 @@
-# Dichiarazione sull'uso dell'Intelligenza Artificiale
+## Aggiornamento sessione — 04/07/2026
 
-## Obiettivo del documento
+### Attività svolte con il supporto dell'IA
 
-Questo documento descrive in modo trasparente come è stata usata l'Intelligenza Artificiale durante lo sviluppo del progetto **Automated Incident Response Ban Engine**.
+Durante questa sessione abbiamo usato ChatGPT come supporto operativo per avviare il progetto in modo ordinato.
 
-L'IA è stata usata come supporto alla progettazione, all'organizzazione del lavoro e alla revisione ragionata delle scelte tecniche. Non viene considerata un sostituto del lavoro del gruppo: ogni parte accettata deve essere compresa, verificata e adattata dagli autori del progetto.
+In particolare, abbiamo chiesto supporto per:
 
----
+- verificare la presenza dei file di progetto e del riferimento al repository GitHub;
+- confermare la gerarchia dei materiali da seguire;
+- iniziare la compilazione del file `docs/uso-ia.md`;
+- preparare una prima bozza del `docs/devlog.md`;
+- preparare i comandi Git per configurare correttamente gli utenti locali collegati al repository;
+- individuare il primo blocco tecnico da sviluppare, cioè i modelli dati `LoginAttempt` e `BanDecision`.
 
-## Strumento utilizzato
+### Come abbiamo usato l'IA
 
-- **ChatGPT**
-- Ruolo assegnato: tutor esperto di Python e assistente allo sviluppo software.
-- Scopo: supportare il gruppo nella lettura dei requisiti, nella pianificazione del progetto e nella preparazione di codice e documentazione coerenti con il livello del corso.
+L'IA è stata usata come tutor e supporto alla pianificazione, non come risolutore automatico del progetto.
 
----
+Le risposte ricevute sono state usate per chiarire il flusso di lavoro e per trasformare i requisiti della consegna in attività più concrete. In questa fase l'obiettivo non era produrre subito tutto il codice, ma capire come procedere senza creare una struttura troppo complessa.
 
-## Sessione 1 — 03/07/2026
+Abbiamo usato l'IA anche per ottenere bozze iniziali di documentazione. Queste bozze non vengono considerate definitive: devono ancora essere riviste, adattate e approvate dal gruppo prima di essere inserite nel repository.
 
-### Contesto della richiesta
+### Cosa abbiamo accettato
 
-All'inizio del lavoro è stato chiesto all'IA di analizzare i materiali del progetto e di seguire una gerarchia precisa tra i file forniti:
+Abbiamo accettato:
 
-1. `Lezioni python da Notion`
-2. `Proposta_aggiornata`
-3. `Consegna py`
-4. `checklist_progetto_ban_engine`
-5. riferimento al repository GitHub del progetto
+- l'idea di procedere per fasi, partendo dalla struttura del progetto e poi dai modelli dati;
+- l'impostazione del file `docs/uso-ia.md` con sezioni dedicate a richieste, output, parti accettate, parti modificate e parti rifiutate;
+- una bozza di devlog, da rivedere prima del commit;
+- i comandi Git per configurare `user.name` e `user.email` sui computer dei membri del gruppo;
+- il suggerimento di iniziare dai modelli dati perché sono una base comune per parser, engine, persistenza e test.
 
-L'obiettivo era impostare un metodo di lavoro coerente con l'esame orale, evitando codice troppo complesso o non difendibile.
+### Cosa abbiamo modificato
 
----
+Abbiamo considerato le risposte dell'IA come materiale di partenza.
 
-### Cosa è stato chiesto all'IA
+Dovremmo modificare:
 
-È stato chiesto di:
+- il testo della documentazione;
+- le descrizioni del devlog, per fare in modo che raccontino quello che abbiamo fatto;
+- eventuali nomi, esempi o dettagli tecnici non perfettamente coerenti con il repository;
+- il codice proposto, se durante l'implementazione risulta troppo complesso o non allineato al livello delle lezioni.
 
-- agire come tutor Python e assistente allo sviluppo software;
-- usare il materiale delle lezioni come riferimento principale per il livello del codice;
-- rispettare l'idea progettuale dell'Automated Incident Response Ban Engine;
-- tenere conto dei requisiti ufficiali della consegna;
-- usare la checklist come piano operativo di sviluppo;
-- evitare over-engineering e soluzioni troppo avanzate rispetto al corso;
-- procedere in modo iterativo, modulo per modulo;
-- verificare la presenza dei file necessari e del riferimento al repository GitHub;
-- iniziare la compilazione del file `docs/uso-ia.md`.
+### Cosa abbiamo rifiutato o non applicato
 
----
+Non abbiamo accettato:
 
-### Output ricevuto dall'IA
+- la generazione completa dell'intero progetto in un'unica soluzione;
+- l'idea di scrivere codice avanzato non ancora spiegabile dal gruppo;
+- l'uso dell'IA per sostituire la nostra comprensione del progetto;
+- l'inserimento automatico di documentazione non riletta;
 
-L'IA ha confermato l'approccio di lavoro e ha proposto una strategia di sviluppo basata su:
+### Codice generato o suggerito
 
-- lettura dei file in ordine di priorità;
-- allineamento del codice al livello delle lezioni;
-- sviluppo progressivo del progetto;
-- attenzione alla difendibilità orale;
-- uso della checklist come piano di delivery;
-- tracciamento trasparente dell'uso dell'IA in questo documento.
+In questa sessione l'IA ha suggerito una possibile implementazione iniziale per:
 
----
+- `src/ban_engine/models.py`;
+- `tests/test_models.py`.
 
-### Cosa è stato accettato
+Questa parte non è ancora considerata automaticamente definitiva. Prima di inserirla nel progetto, bisognerà leggerla, capirla, provarla con `pytest` e modificarla dove necessario.
 
-Il gruppo ha accettato:
+### Impatto reale sul progetto
 
-- l'idea di usare `Lezioni python da Notion` come riferimento principale per lo stile e la complessità del codice;
-- l'approccio incrementale, cioè sviluppare il progetto un modulo alla volta;
-- l'attenzione a funzioni semplici, codice leggibile e scelte spiegabili;
-- la necessità di compilare `docs/uso-ia.md` durante tutto il progetto, non solo alla fine;
-- la struttura iniziale di questa dichiarazione sull'uso dell'IA.
+L'impatto principale dell'IA oggi è stato organizzativo e documentale.
 
----
+Abbiamo chiarito:
 
-### Cosa è stato modificato o adattato dal gruppo
+- quali file seguire;
+- come documentare l'uso dell'IA;
+- come scrivere un devlog coerente;
+- come configurare gli utenti Git;
+- quale modulo sviluppare per primo.
 
-In questa fase non è stato ancora modificato codice sorgente.
+Non sono ancora state completate funzionalità operative del motore di ban. Il progetto è ancora nella fase iniziale di setup, documentazione e pianificazione tecnica.
 
-La documentazione proposta dall'IA verrà riletta e adattata dal gruppo prima del commit, in modo che rifletta realmente il lavoro svolto e le decisioni prese dagli autori.
+### Verifica da parte del gruppo
 
----
+Prima del commit, il gruppo controllerà che:
 
-### Cosa è stato rifiutato o non applicato
-
-In questa fase sono state escluse:
-
-- la generazione completa del progetto in un'unica risposta;
-- l'adozione di architetture troppo complesse;
-- l'uso di librerie non necessarie;
-- la scrittura di codice non ancora discusso o non compreso;
-- l'inserimento automatico di funzionalità avanzate non richieste dall'MVP.
-
----
-
-### Impatto sul progetto
-
-L'uso dell'IA in questa sessione ha avuto impatto solo sulla fase di impostazione e pianificazione.
-
-Non sono state implementate funzionalità operative, non sono stati eseguiti test e non sono stati generati comandi firewall o codice di produzione.
-
-L'impatto principale è stato chiarire il metodo di lavoro:
-
-- prima architettura e requisiti;
-- poi modelli dati;
-- poi parser SSH;
-- poi backend firewall;
-- poi engine;
-- poi persistenza, CLI, test e documentazione.
-
----
-
-### Verifica umana
-
-Il gruppo si impegna a:
-
-- leggere e comprendere ogni parte proposta dall'IA;
-- modificare il testo quando non rappresenta esattamente il lavoro svolto;
-- non consegnare codice o documentazione non compresi;
-- aggiornare questo file a ogni uso significativo dell'IA durante il progetto.
+- il testo inserito in `docs/uso-ia.md` rappresenti davvero l'uso fatto dell'IA;
+- scrittura del devlog con le attività effettivamente svolte;
+- eventuale codice suggerito sia compreso e testato;
