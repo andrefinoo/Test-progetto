@@ -4,7 +4,6 @@ from ipaddress import ip_address
 
 
 def validate_ip(ip: str) -> str:
-    """Valida un indirizzo IPv4 o IPv6 e lo restituisce normalizzato."""
     try:
         return str(ip_address(ip))
     except ValueError as error:
@@ -13,7 +12,6 @@ def validate_ip(ip: str) -> str:
 
 @dataclass
 class LoginAttempt:
-    """Rappresenta un tentativo di login fallito estratto da un log SSH."""
 
     timestamp: datetime
     ip: str
@@ -27,7 +25,6 @@ class LoginAttempt:
             self.username = None
 
     def to_dict(self) -> dict:
-        """Converte il tentativo in dizionario serializzabile in JSON."""
         return {
             "timestamp": self.timestamp.isoformat(),
             "ip": self.ip,
@@ -38,7 +35,6 @@ class LoginAttempt:
 
 @dataclass
 class BanDecision:
-    """Rappresenta la decisione di bannare un IP sospetto."""
 
     ip: str
     attempts_count: int
@@ -56,7 +52,6 @@ class BanDecision:
             raise ValueError("window_seconds deve essere maggiore di zero")
 
     def to_dict(self) -> dict:
-        """Converte la decisione in dizionario serializzabile in JSON."""
         return {
             "ip": self.ip,
             "attempts_count": self.attempts_count,
