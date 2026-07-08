@@ -4,7 +4,7 @@
 
 - Componente 1: Andrea Finocchielli
 - Componente 2: Alessio Ordazzo
-- Repository GitHub: https://github.com/andrefinoo/ProgettoFinalePy.git
+- Repository GitHub: https://github.com/andrefinoo/Automated-Incident-Response-Ban-Engine-Python.git
 
 ## 2. Descrizione del problema
 

@@ -1,107 +1,77 @@
-from __future__ import annotations
-
 import re
 from datetime import datetime
 from pathlib import Path
 
-from ban_engine.models import LoginAttempt
+from RepoPython.src.ban_engine.models import LoginAttempt
 
 
 class SSHLogParser:
-    """
-    Parser per log SSH/auth.log.
+    """Parser per estrarre tentativi di login falliti da log SSH."""
 
-    Riconosce righe tipiche di fallimento login, ad esempio:
-    - Failed password for root from 192.168.1.10 port 22 ssh2
-    - Failed password for invalid user admin from 203.0.113.5 port 22 ssh2
-    - Invalid user test from 2001:db8::1 port 22
-    """
-
-    FAILED_PASSWORD_PATTERN = re.compile(
-        r"""
-        ^(?P<timestamp>\w{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2})\s+
-        (?P<host>\S+)\s+
-        sshd\[\d+\]:\s+
-        Failed\spassword\sfor\s
-        (?:(?:invalid\suser)\s)?
-        (?P<username>\S+)\s+
-        from\s
-        (?P<ip>\S+)
-        """,
-        re.VERBOSE,
+    log_start_pattern = (
+        r"^(?:\[\d+\]\s*)?"
+        r"(?P<timestamp>[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2})"
     )
 
-    INVALID_USER_PATTERN = re.compile(
-        r"""
-        ^(?P<timestamp>\w{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2})\s+
-        (?P<host>\S+)\s+
-        sshd\[\d+\]:\s+
-        Invalid\suser\s
-        (?P<username>\S+)\s+
-        from\s
-        (?P<ip>\S+)
-        """,
-        re.VERBOSE,
+    failed_password_pattern = re.compile(
+        log_start_pattern
+        + r".*Failed password for (?:(?:invalid user )?(?P<username>\S+) )?"
+        + r"from (?P<ip>\S+)"
+    )
+
+    failed_publickey_pattern = re.compile(
+        log_start_pattern
+        + r".*Failed publickey for (?:(?:invalid user )?(?P<username>\S+) )?"
+        + r"from (?P<ip>\S+)"
+    )
+
+    invalid_user_pattern = re.compile(
+        log_start_pattern
+        + r".*Invalid user (?P<username>\S+) from (?P<ip>\S+)"
     )
 
     def parse_line(self, line: str) -> LoginAttempt | None:
-        """
-        Analizza una singola riga di log.
+        """Analizza una riga di log SSH e restituisce un LoginAttempt se valida."""
+        patterns = (
+            self.failed_password_pattern,
+            self.failed_publickey_pattern,
+            self.invalid_user_pattern,
+        )
 
-        Restituisce:
-        - LoginAttempt se la riga rappresenta un tentativo fallito SSH;
-        - None se la riga non è pertinente o non è valida.
-        """
-        line = line.strip()
-
-        if not line:
-            return None
-
-        for pattern in (self.FAILED_PASSWORD_PATTERN, self.INVALID_USER_PATTERN):
+        for pattern in patterns:
             match = pattern.search(line)
 
             if match:
-                timestamp = self._parse_timestamp(match.group("timestamp"))
-                ip = match.group("ip")
-                username = match.group("username")
-
-                try:
-                    return LoginAttempt(
-                        timestamp=timestamp,
-                        ip=ip,
-                        username=username,
-                        original_line=line,
-                    )
-                except ValueError:
-                    return None
+                return LoginAttempt(
+                    timestamp=self._parse_timestamp(match.group("timestamp")),
+                    ip=match.group("ip"),
+                    username=match.groupdict().get("username"),
+                    raw_line=line.strip(),
+                )
 
         return None
 
     def parse_file(self, path: str | Path) -> list[LoginAttempt]:
-        """
-        Analizza un file di log e restituisce solo i tentativi falliti validi.
-        Le righe non pertinenti vengono ignorate senza crash.
-        """
-        attempts: list[LoginAttempt] = []
-        log_path = Path(path)
+        """Analizza un file di log e restituisce tutti i tentativi falliti trovati."""
+        attempts = []
 
-        with log_path.open("r", encoding="utf-8") as file:
-            for line in file:
+        with Path(path).open("r", encoding="utf-8") as log_file:
+            for line in log_file:
                 attempt = self.parse_line(line)
+
                 if attempt is not None:
                     attempts.append(attempt)
 
         return attempts
 
-    def _parse_timestamp(self, raw_timestamp: str) -> datetime:
-        """
-        Converte timestamp tipo 'Jun 25 10:15:32' in datetime.
-
-        I log auth.log spesso non includono l'anno.
-        Come fallback controllato viene usato l'anno corrente.
-        Questa scelta va documentata nel manuale tecnico.
-        """
+    def _parse_timestamp(self, timestamp_text: str) -> datetime:
+        """Converte il timestamp del log SSH aggiungendo l'anno corrente."""
         current_year = datetime.now().year
-        timestamp_with_year = f"{current_year} {raw_timestamp}"
 
-        return datetime.strptime(timestamp_with_year, "%Y %b %d %H:%M:%S")
+        try:
+            return datetime.strptime(
+                f"{timestamp_text} {current_year}",
+                "%b %d %H:%M:%S %Y",
+            )
+        except ValueError:
+            return datetime.now()
